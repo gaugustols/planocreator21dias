@@ -6,6 +6,7 @@ import { visitContext,saveVisit,eventDetails } from './context.mjs';
 import { overviewReport } from './report.mjs';
 import { purgeTests } from './cleanup.mjs';
 import { purchaseConnected,recordPurchase } from './purchases.mjs';
+import { recordCaktoPurchase,caktoStatus,validateCakto } from './cakto.mjs';
 
 const cookieName='qa_owner';
 const fail=(status,message)=>Object.assign(new Error(message),{status});
@@ -98,6 +99,11 @@ export async function analyticsHandler(req,res) {
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
   const url=new URL(req.url,baseUrl(req)),action=url.searchParams.get('action')||'session';
   try {
+    if(action==='cakto'&&req.method==='POST'){
+      const data=await body(req),payment=validateCakto(data);
+      if(payment.ignored)return json(res,202,payment);
+      return json(res,202,await recordCaktoPurchase(await store(),data));
+    }
     if(action==='purchase'&&req.method==='POST')return json(res,202,await recordPurchase(await store(),await body(req),req.headers['x-gal-signature']));
     if(action==='collect'||action==='identify')return await collect(req,res,url);
     if(!['GET','POST'].includes(req.method))throw fail(405,'Método não permitido.');
@@ -148,7 +154,7 @@ export async function analyticsHandler(req,res) {
       await db.query('UPDATE qa_offers SET name=$1,origins=$2,steps=$3 WHERE id=$4',[name,JSON.stringify(origins),JSON.stringify(steps),offer.id]);return json(res,200,{ok:true});
     }
     if(action==='overview'&&req.method==='GET') {
-      return json(res,200,{...await overviewReport(db,offer,Object.fromEntries(url.searchParams),{purchaseConnected:purchaseConnected()}),storage:db.kind});
+      return json(res,200,{...await overviewReport(db,offer,Object.fromEntries(url.searchParams),{purchaseConnected:purchaseConnected(offer.id)}),checkoutIntegration:await caktoStatus(db,offer.id),storage:db.kind});
     }
     throw fail(404,'Operação não encontrada.');
   }catch(error) {

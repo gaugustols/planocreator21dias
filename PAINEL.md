@@ -74,11 +74,15 @@ O banco continua **Neon PostgreSQL**, já conectado à Vercel. Não é necessár
 
 Tabelas: ofertas, estruturas, visitas, eventos, detalhes de eventos, leads, vínculo de leads/visitas, compras e tentativas de login. Migração inicial é transacional, com advisory lock no Postgres. Campos e índices são criados automaticamente sem apagar o histórico. Consultas acima de 20 mil visitas ou 100 mil eventos solicitam um período menor; não apresentam totais truncados como completos.
 
-### Compras: ainda não conectado
+### Compras pela Cakto — UGC Brasil
 
-O checkout deste projeto **ainda não está configurado**. O painel mostra “não conectado”, nunca zero vendas como se houvesse integração. Os links antigos recuperados não foram alterados nem utilizados para comprar.
+O receptor da Cakto é `POST https://planocreator21dias.vercel.app/api/analytics/?action=cakto`. Ativa somente com `CAKTO_ENABLED=1` e `CAKTO_WEBHOOK_SECRET` (32+ caracteres) no servidor. Cadastre a mesma chave secreta na Cakto, selecione somente **Trilha UGC 21 Dias** e o tipo de disparo **Individual**. O receptor valida a chave do corpo antes de acessar o banco e aceita apenas `purchase_approved`, status `paid`, produto principal `a7e4f068-c59b-4305-ba49-dba1039aadf0`, sem pedido pai. As outras ofertas não são ativadas por essa configuração.
 
-Há um receptor genérico em `POST /api/analytics/?action=purchase`, desativado por padrão. Depois de escolher o provedor, um adaptador de servidor deve validar pagamento aprovado e enviar o envelope `{offer, transaction, email, at}` (nessa ordem, e-mail normalizado e `at` em milissegundos), assinado com HMAC-SHA256 do JSON no header `x-gal-signature`. Configure `CHECKOUT_WEBHOOK_SECRET` (32+ caracteres) e `CHECKOUT_ENABLED=1` somente após ligar o adaptador. IDs de transação são deduplicados; o e-mail é ligado à visita mais recente do lead naquela oferta. Pagamentos sem correspondência são guardados sem atribuir uma visita; não aparecem como conversão de uma visita aleatória. Um evento de navegador/página de obrigado não confirma pagamento.
+Uma transação aprovada é deduplicada e ligada pelo e-mail normalizado ao lead real e à visita mais recente anterior ao pagamento no `/br/`. Order bumps, outros produtos, eventos pendentes/recusados, campos de teste e UTMs começando com `qa` não geram compras. Reenvios históricos são aceitos. Pagamentos sem e-mail correspondente no quiz ficam registrados sem atribuição: não aumentam a conversão de uma visita aleatória. Use o mesmo e-mail no quiz e no checkout para validar o vínculo. O painel informa quando recebeu a última aprovação e quantas aprovações do histórico estão sem visita vinculada.
+
+O receptor conta aprovações, não receita líquida: estornos e chargebacks ainda não removem uma aprovação histórica. Sem segredo e ativação, mostra “checkout não conectado”; após configurar, mostra “aguardando primeira aprovação” até receber uma venda. Um teste automático da Cakto com produto fictício pode retornar 202/ignorado e comprova apenas o transporte, não uma venda ou a entrega ao comprador. A validação completa exige compra de teste feita pelo proprietário, chegada do acesso à área de membros e conferência da compra no painel.
+
+O receptor genérico anterior em `POST /api/analytics/?action=purchase` continua desativado por padrão e independente da Cakto. Exige envelope `{offer, transaction, email, at}` assinado com HMAC-SHA256, `CHECKOUT_WEBHOOK_SECRET` e `CHECKOUT_ENABLED=1`. Não configure essas variáveis para a integração nativa da Cakto. Um evento de navegador/página de obrigado nunca confirma pagamento.
 
 ## Testes e limpeza
 

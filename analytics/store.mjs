@@ -13,6 +13,7 @@ const schema = [
   `CREATE INDEX IF NOT EXISTS qa_visits_period ON qa_visits(offer_id,structure_id,first_at,qa)`,
   `CREATE TABLE IF NOT EXISTS qa_event_details (event_id TEXT PRIMARY KEY REFERENCES qa_events(id), data TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS qa_purchases (id TEXT PRIMARY KEY,offer_id TEXT NOT NULL REFERENCES qa_offers(id),visit_id TEXT,lead_id TEXT,occurred_at BIGINT NOT NULL,qa INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS qa_checkout_receipts (id TEXT PRIMARY KEY REFERENCES qa_purchases(id),offer_id TEXT NOT NULL REFERENCES qa_offers(id),provider TEXT NOT NULL,received_at BIGINT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS qa_leads (id TEXT PRIMARY KEY, offer_id TEXT NOT NULL REFERENCES qa_offers(id), email TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', source TEXT NOT NULL DEFAULT '', campaign TEXT NOT NULL DEFAULT '', device TEXT NOT NULL, created_at BIGINT NOT NULL, contact_at BIGINT NOT NULL, last_seen BIGINT NOT NULL, last_step TEXT NOT NULL, last_phase TEXT NOT NULL DEFAULT '', last_step_at BIGINT NOT NULL, optin_status TEXT NOT NULL DEFAULT 'unknown', is_test INTEGER NOT NULL DEFAULT 0, UNIQUE(offer_id,email,is_test))`,
   `CREATE INDEX IF NOT EXISTS qa_leads_offer_created ON qa_leads(offer_id,created_at)`,
   `CREATE TABLE IF NOT EXISTS qa_lead_sessions (offer_id TEXT NOT NULL REFERENCES qa_offers(id), session_id TEXT NOT NULL, lead_id TEXT NOT NULL REFERENCES qa_leads(id), created_at BIGINT NOT NULL, PRIMARY KEY(offer_id,session_id))`,
