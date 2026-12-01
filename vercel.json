@@ -19,6 +19,8 @@
     { "source": "/painel/", "destination": "/painel/index.html" },
     { "source": "/br/grazie/kit", "destination": "/br/grazie/kit/index.html" },
     { "source": "/br/grazie/kit/", "destination": "/br/grazie/kit/index.html" },
+    { "source": "/br/grazie/marche", "destination": "/br/grazie/marche/index.html" },
+    { "source": "/br/grazie/marche/", "destination": "/br/grazie/marche/index.html" },
     { "source": "/br/grazie", "destination": "/br/grazie/index.html" },
     { "source": "/br/grazie/", "destination": "/br/grazie/index.html" },
     { "source": "/br/arrependimento", "destination": "/br/arrependimento/index.html" },

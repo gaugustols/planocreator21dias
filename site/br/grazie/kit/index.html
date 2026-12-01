@@ -2,12 +2,6 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#F5F3EF"><title>Pedido recebido! A sua Trilha UGC está a caminho · Trilha UGC</title><link rel="icon" href="/br/favicon.svg">
 <script>
-// ==== THIS STEP OF THE POST-PURCHASE FUNNEL: the Kit (README «Funil pós-compra») ==================================
-// price: what this funnel step charges on Hotmart, as the page writes it after «R$» (Brazilian format, what she pays: '47',
-// '24,90'). It is the only place the page takes it from (the price line, the fallback button). The Kit Propostas offer:
-// R$ 47 (src/offers/br.ts prices.kit; a build with LAUNCH=1 checks it): '47'.
-// checkout: the Kit's ordinary Hotmart checkout link (https://pay.hotmart.com/...?off=<the same offer>), offered only
-// when the one-click buttons cannot work (no ?fsid from Hotmart, or no widget); '' = only «Ir para a minha Trilha».
 window.UGC_STEP = { step: 'kit', price: '47', checkout: '' };
 </script>
 <style>
@@ -35,12 +29,16 @@ h1{font-size:30px;line-height:1.12;letter-spacing:-.02em;margin:12px 0 12px}p,li
 .alt{margin-top:16px!important;font-size:14.5px!important;color:#6d5073!important}
 .btn2{display:block;text-align:center;background:#fff;color:#2a0e2f;text-decoration:none;font-weight:800;font-size:16px;padding:14px 18px;border-radius:14px;border:1.5px solid #2a0e2f;margin:10px 0 2px}
 footer{margin-top:34px;border-top:1px solid #efdfe7;padding-top:16px}footer p{margin:0;font-size:12.5px;line-height:1.7;color:#765a7c}footer p+p{margin-top:8px}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}footer nav a{display:inline-block;padding:12px 2px;font-size:14px;line-height:20px;font-weight:700;color:#b51b4f;text-decoration:underline;text-underline-offset:3px}
+</style><style id="cakto-button-style">
+cakto-upsell-buttons,cakto-upsell-accept,cakto-upsell-reject{display:block;font-family:inherit}
+cakto-upsell-accept::part(button){width:100%;box-sizing:border-box;background:linear-gradient(180deg,#f43f6f,#db2763);color:#fff;font-family:inherit;font-weight:800;font-size:18px;padding:17px 20px;border:0;border-radius:16px;box-shadow:0 10px 22px rgba(219,39,99,.28);height:auto;min-height:58px;white-space:normal}
+cakto-upsell-reject::part(button){width:100%;box-sizing:border-box;font-family:inherit;color:#765a7c;font-size:14px;padding:14px 6px;min-height:44px;white-space:normal}
 </style></head><body><main>
 <div class="brand"><span class="logo"><i></i></span>Trilha UGC</div>
 
 <p class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1e8a4c"/><path d="M4.4 8.3l2.3 2.3 4.9-4.9" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Pedido recebido</p>
 <h1>Pronto<span data-nome></span>! A sua Trilha UGC 21 Dias está a caminho.</h1>
-<p>O acesso chega pelo e-mail da Hotmart assim que o pagamento é confirmado (no cartão e no Pix, em poucos minutos). <strong>O seu pedido da Trilha já está feito e não depende desta escolha.</strong></p>
+<p>O acesso chega pelo e-mail da Cakto assim que o pagamento é confirmado (no cartão e no Pix, em poucos minutos). <strong>O seu pedido da Trilha já está feito e não depende desta escolha.</strong></p>
 <section class="card" aria-labelledby="regalo">
 <h2 class="label" id="regalo">O seu presente</h2>
 <p data-gift-intro>Três marcas para começar, de três categorias diferentes:</p>
@@ -66,20 +64,9 @@ footer{margin-top:34px;border-top:1px solid #efdfe7;padding-top:16px}footer p{ma
 </ul>
 <p><strong>E mais:</strong> 40 prompts prontos para ChatGPT, Gemini ou Copilot, até na versão gratuita, para escrever a mensagem para a marca e os roteiros (15, 30 e 60 segundos).</p>
 <p class="price"><b data-price></b><span class="terms"><span class="sep"> · </span>pagamento único</span></p>
-<p class="fine">O Kit é cobrado à parte, só se você confirmar no botão. No cartão, ele aparece na fatura como TRILHAUGCKIT.</p>
-<!-- FUNNEL SCRIPT: byte-identical in public/grazie/kit/ and public/grazie/marche/ (scripts/funil-check.mjs checks it). It stays here, ABOVE the widget slot: Hotmart's library in the slot blocks the page while it downloads. -->
+<p class="fine">O Kit é cobrado à parte, só se você confirmar no botão.</p>
+<!-- Original quiz personalization -->
 <script>
-// The pages of the post-purchase funnel (README «Funil pós-compra»). Reads window.UGC_STEP (top of the page) and, in
-// this tab only (sessionStorage, written by the quiz): her first name (ugc-br-nome-v1) and the quiz categories
-// (ugc-br-funnel-v1 answers.categorie, in the order she tapped them). Without them: the generic version.
-//  - It runs above the widget slot: Hotmart's library (in the slot, no async) holds the parser while it downloads, so the
-//    page above it (the version, the name, the gifts, the categories, the price) is filled before that wait. What sits
-//    below the slot (the lines under the buttons, «Não está vendo os botões…») is done once the page is parsed
-//    (DOMContentLoaded: Hotmart's snippet has run by then).
-//  - /grazie/kit/ writes ugc-br-kit-v1; /grazie/marche/ is the second chance (b) when the Kit page came before it in this tab.
-//  - The one-click buttons are Hotmart's widget (the HOTMART_WIDGET_* slot). «Não está vendo os botões…» shows when they cannot
-//    work: no ?fsid from Hotmart (the ordinary checkout link offered too), no widget pasted, no widget iframe after 8 s,
-//    or the page seen again with the same fsid (reload, back: Hotmart may answer with an error there).
 (function () {
   var C = window.UGC_STEP || {};
   var STEP = C.step === 'kit' ? 'kit' : 'marche';
@@ -95,7 +82,7 @@ footer{margin-top:34px;border-top:1px solid #efdfe7;padding-top:16px}footer p{ma
     tech: ['Tecnologia e gadgets', 7, 'Comfy', 'cadeiras ergonômicas e acessórios para home office', 'programa para creators', 'https://www.comfy.com.br/influenciadores']
   };
   var FORWARD = /^(utm_[a-z0-9_]+|src|sck|xcod)$/i;
-  var SEP = 'hQwK21wXxR'; // Utmify's separator for Hotmart (src/lib/tracking.ts withXcod)
+  var SEP = 'hQwK21wXxR'; // Utmify's separator for Cakto (src/lib/tracking.ts withXcod)
   var KIT_FRESH = 2 * 3600 * 1000;
   var WIDGET_WAIT = 8000;
 
@@ -133,16 +120,11 @@ footer{margin-top:34px;border-top:1px solid #efdfe7;padding-top:16px}footer p{ma
     }
   }
   var quiz = picked.length > 0;
-  var fsid = param('fsid');
   var now = Date.now();
   var kit = read('ugc-br-kit-v1');
   var ver = STEP === 'marche' && kit && typeof kit.t === 'number' && now - kit.t < KIT_FRESH && now - kit.t > -60000 ? 'b' : 'a';
   var MINE = STEP === 'kit' ? 'ugc-br-kit-v1' : 'ugc-br-marche-v1';
-  var seen = read(MINE);
-  var navType = '';
-  try { var nav = performance.getEntriesByType('navigation')[0]; navType = (nav && nav.type) || ''; } catch (e) { /* old browser */ }
-  var again = Boolean(fsid && seen && seen.f === fsid) || navType === 'reload' || navType === 'back_forward';
-  write(MINE, { t: now, f: fsid });
+  write(MINE, { t: now });
 
   // ---- the page: price, version, name, gift, categories (fill runs again below the slot, for the elements there)
   var price = String(C.price || '').trim();
@@ -204,115 +186,76 @@ footer{margin-top:34px;border-top:1px solid #efdfe7;padding-top:16px}footer p{ma
     });
   }
 
-  // Confirmed payments are handled by the server webhook.
-
-  // ---- the one-click widget, or «Não está vendo os botões…»: once the slot below is parsed (Hotmart's snippet has run)
-  function widgetOrFallback() {
-    fill(); // the elements below the slot: the version's lines under the buttons, the price of the ordinary checkout
-    var checkout = typeof C.checkout === 'string' && /^https:\/\/pay\.hotmart\.com\/[^\s"<>]+$/.test(C.checkout) ? C.checkout : '';
-    var widget = document.getElementById('widget');
-    var box = document.getElementById('hotmart-sales-funnel');
-    var fallback = document.getElementById('fallback');
-    var alt = document.getElementById('alt');
-    var altLink = document.getElementById('alt-link');
-    function decorate(href) {
-      // the ordinary checkout keeps the campaign: the quiz tab's UTMs, then the page's own (Hotmart adds sck), xcod/sck
-      try {
-        var url = new URL(href);
-        var found = {};
-        var utm = read('ugc-br-utm-v1') || {};
-        for (var key in utm) if (Object.prototype.hasOwnProperty.call(utm, key) && FORWARD.test(key) && typeof utm[key] === 'string' && utm[key]) found[key] = utm[key];
-        var pairs = location.search.replace(/^\?/, '').split('&');
-        for (var p = 0; p < pairs.length; p++) {
-          var at = pairs[p].indexOf('=');
-          if (at < 1) continue;
-          try {
-            var name = decodeURIComponent(pairs[p].slice(0, at));
-            var value = decodeURIComponent(pairs[p].slice(at + 1).replace(/\+/g, ' '));
-            if (FORWARD.test(name) && value) found[name] = value;
-          } catch (e) { /* malformed */ }
-        }
-        for (var f in found) if (!url.searchParams.has(f)) url.searchParams.set(f, found[f]);
-        if (!url.searchParams.get('xcod')) {
-          var u5 = ['utm_source', 'utm_campaign', 'utm_medium', 'utm_content', 'utm_term'].map(function (x) { return url.searchParams.get(x) || ''; });
-          var xcod = u5[0] ? u5.join(SEP) : url.searchParams.get('sck') || '';
-          if (xcod) {
-            url.searchParams.set('xcod', xcod);
-            if (!url.searchParams.get('sck')) url.searchParams.set('sck', xcod);
-          }
-        }
-        return url.toString();
-      } catch (e) {
-        return href;
+  // The official Cakto component owns the payment and token forwarding.
+  function ready() {
+    fill();
+    setTimeout(function () {
+      if (!window.customElements || !customElements.get('cakto-upsell-accept')) {
+        document.getElementById('widget').hidden = true;
+        document.getElementById('fallback').hidden = false;
       }
-    }
-    /** quiet: the widget is there (the page seen again): a plain link under its buttons, never louder than they are */
-    function showFallback(withCheckout, quiet) {
-      fallback.hidden = false;
-      fallback.className = quiet ? 'fallback quiet' : 'fallback';
-      if (withCheckout && checkout) alt.hidden = false;
-    }
-    if (checkout) {
-      altLink.href = decorate(checkout);
-      altLink.addEventListener('click', function (event) {
-        // her address only now, on the way out (the quiz's prefill: src/lib/tracking.ts goToCheckout)
-        var lead = read('ugc-br-email-v1');
-        if (!lead || typeof lead.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return;
-        try {
-          var url = new URL(altLink.href);
-          url.searchParams.set('email', lead.email);
-          event.preventDefault();
-          location.assign(url.toString());
-        } catch (e) { /* the link as it is */ }
-      });
-    }
-    if (!fsid) {
-      widget.hidden = true; // without Hotmart's fsid the widget can only say that there is no purchase in progress
-      showFallback(true);
-    } else if (!box) {
-      showFallback(true); // the widget is not pasted yet
-    } else {
-      if (again) showFallback(false, true);
-      var since = Date.now(); // 8 s from here: Hotmart's snippet has run, however long its library took to arrive
-      (function wait() {
-        if (box.querySelector('iframe')) return;
-        if (Date.now() - since > WIDGET_WAIT) return showFallback(!again, false);
-        setTimeout(wait, 400);
-      })();
-    }
+    }, 8000);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', widgetOrFallback);
-  else widgetOrFallback();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  else ready();
+
 })();
 </script>
 <div class="widget" id="widget">
-<!-- HOTMART_WIDGET_KIT: paste the WHOLE widget code of the funnel step «Kit Propostas» (Hotmart › Ferramentas › Funil de Vendas › Ações › Editar etapas › the step's </> icon) on the empty line below, between this line and /HOTMART_WIDGET_KIT; or run node scripts/hotmart-widget.mjs kit <file with the code>. README «Funil pós-compra». -->
-<!-- HOTMART - Sales Funnel Widget -->
-<!--- sales funnel container --->
-<div id="hotmart-sales-funnel"></div>
+ <div>
 
-<!--- script load and setup --->
-<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
-<script>
-checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
-</script>
-<!-- HOTMART - Sales Funnel Widget -->
-<!-- /HOTMART_WIDGET_KIT -->
+   <cakto-upsell-buttons>
+      <cakto-upsell-accept
+        bg-color="#db2763ff"
+        text-color="#ffffff"
+        upsell-accept-url="members_area"
+        offer-id="34ba4oh"
+        app-base-url="https://app.cakto.com.br"
+        offer-type="upsell"
+        upsell-reject-url="https://planocreator21dias.vercel.app/br/grazie/marche/"
+      >
+        Sim, quero o Kit por R$ 47
+      </cakto-upsell-accept>
+      <cakto-upsell-reject
+        upsell-reject-url="https://planocreator21dias.vercel.app/br/grazie/marche/"
+      >
+        Não, obrigado
+      </cakto-upsell-reject>
+    </cakto-upsell-buttons>
+
+
+     <!-- Descomente o código abaixo para estilzar o css dos botões -->
+      <!-- <style>
+          /* Botão de aceitar upsell */
+          cakto-upsell-accept::part(button) {
+              background-color: red;
+              color: white;
+              /* Ajuste do tamanho do botão
+              Descomente o código abaixo para definir um tamanho customizado para o botão */
+              /* width: 100vw; */
+          }
+
+          /* Botão de rejeitar upsell */
+          cakto-upsell-reject::part(button) {
+              background-color: blue;
+              color: white;
+          }
+      </style> -->
+
+  <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+ </div>
 </div>
 <p class="after">30 dias de garantia também no Kit.</p>
 </section>
 
 <div class="fallback" id="fallback" hidden>
-<p><strong>Não está vendo os botões aqui em cima?</strong> Sem problema: o seu pedido da Trilha já está feito.</p>
-<a class="btn" href="/br/grazie/">Ir para a minha Trilha →</a>
-<div id="alt" hidden>
-<p class="alt">Ainda quer o Kit? Você também pode comprar com um pagamento normal na Hotmart.</p>
-<a class="btn2" id="alt-link" href="/br/grazie/">Comprar o Kit na Hotmart · <span data-price></span></a>
-</div>
+<p><strong>Não está vendo os botões aqui em cima?</strong> Você também pode comprar com um pagamento normal na Cakto.</p>
+<a class="btn" href="https://pay.cakto.com.br/34ba4oh">Comprar o Kit · R$ 47</a>
+<a class="btn2" href="/br/grazie/marche/">Não, obrigado →</a>
 </div>
 
 <footer><p>Oferta opcional para quem comprou a Trilha UGC 21 Dias. As marcas não sabem que estão na lista: não são ofertas de emprego nem contatos garantidos, e nenhum ganho é garantido. Lista levantada em outubro de 2026, em fontes públicas.</p>
-<p>Trilha UGC é uma marca da GLE DIGITAL LTDA · Sede: Avenida Mafra, 453, Quadra 211, Lote 16, Setor 02, Piçarras, Guaratuba-PR, CEP 83280-000, Brasil · CNPJ 58.857.150/0001-04 · E-mail: supporto@piano-ugc.com · Pagamentos processados pela Hotmart.</p>
+<p>Trilha UGC é uma marca da GLE DIGITAL LTDA · Sede: Avenida Mafra, 453, Quadra 211, Lote 16, Setor 02, Piçarras, Guaratuba-PR, CEP 83280-000, Brasil · CNPJ 58.857.150/0001-04 · E-mail: supporto@piano-ugc.com · Pagamentos processados pela Cakto.</p>
 <nav><a href="/br/#termini" target="_blank" rel="noopener">Termos</a><a href="/br/#privacy" target="_blank" rel="noopener">Privacidade</a><a href="/br/arrependimento/" target="_blank" rel="noopener">Desistir da compra</a></nav></footer>
 </main>
 </body></html>

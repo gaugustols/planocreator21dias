@@ -1,24 +1,36 @@
 {
   "source": "https://trilha-ugc.pages.dev/grazie/kit/",
-  "price": "R$ 47",
   "files": [
     {
       "route": "/br/grazie/kit/",
       "source": "recovered/br-upsell-kit/index.html",
       "file": "site/br/grazie/kit/index.html",
       "sourceSha256": "2b2f559a2cf65c1fe9519cc4a152e42e86c9e7ca3cec32f99e92305ebe142479",
-      "sha256": "4a0bebca0c2ea0394f485ef52b51a6368c10fbde28ec30e79cf29fde9a41416f",
-      "visibleCopyUnchanged": true,
-      "stylesUnchanged": true
+      "sha256": "50f0dbf078ba47fec186652453a1973d71e9e1b49b7c330ff27c859310e469c5",
+      "originalStylesUnchanged": true,
+      "paymentProvider": "Cakto",
+      "offer": "34ba4oh",
+      "total": 47
+    },
+    {
+      "route": "/br/grazie/marche/",
+      "source": "recovered/br-upsell-kit/downsell.html",
+      "file": "site/br/grazie/marche/index.html",
+      "sourceSha256": "0cfb4897ed0a866b01f8c1947b7d0a9d702f2d374abfe9262106ada4a0cef002",
+      "sha256": "2680fa50a77daa6d1cec8abc09abdf63d2ddb0b9f233da46149d2a1ebf07a4c4",
+      "originalStylesUnchanged": true,
+      "paymentProvider": "Cakto",
+      "offer": "nxdvq6e",
+      "total": 27
     },
     {
       "route": "/br/grazie/",
       "source": "recovered/br-upsell-kit/thanks.html",
       "file": "site/br/grazie/index.html",
       "sourceSha256": "4e357fe1cd24b10f816ccc8c16e9f5aeed2cee8795954ff759cc78190ed9510b",
-      "sha256": "db6d937ec3eec55de03f36fdcdf8fd88e67c1683f1b919f2189576ffb05a5f7f",
-      "visibleCopyUnchanged": true,
-      "stylesUnchanged": true
+      "sha256": "1d2cf66cd1acfb0bd4d58d07a9852a5a23a074d91c2f093065d4096593e693a9",
+      "originalStylesUnchanged": true,
+      "paymentProvider": "Cakto"
     }
   ],
   "sharedAssets": [
@@ -26,5 +38,7 @@
     "/br/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
     "/br/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2"
   ],
-  "paymentIntegration": "Original Hotmart widget preserved; Cakto upsell not yet configured."
+  "paymentIntegration": "Official Cakto buttons. Main checkout redirect awaits delivery content.",
+  "deliveryReady": false,
+  "realPurchaseTested": false
 }
