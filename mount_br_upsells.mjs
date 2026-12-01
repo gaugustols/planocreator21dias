@@ -86,5 +86,5 @@ cakto-upsell-reject::part(button){width:100%;box-sizing:border-box;font-family:i
 const sharedAssets = ['/br/favicon.svg', '/br/fonts/plus-jakarta-sans-latin-wght-normal.woff2', '/br/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2'];
 for (const asset of sharedAssets) await readFile('site' + asset);
 await mkdir('reports/br-upsell-kit', { recursive: true });
-await writeFile('reports/br-upsell-kit/mount-manifest.json', JSON.stringify({ source: 'https://trilha-ugc.pages.dev/grazie/kit/', files, sharedAssets, paymentIntegration: 'Official Cakto buttons. Main checkout redirect awaits delivery content.', deliveryReady: false, realPurchaseTested: false }, null, 2) + '\n');
+await writeFile('reports/br-upsell-kit/mount-manifest.json', JSON.stringify({ source: 'https://trilha-ugc.pages.dev/grazie/kit/', files, sharedAssets, paymentIntegration: 'Official Cakto buttons. Main checkout redirect enabled; five Kit files published in paid Cakto Members V3 lesson on 2026-12-01.', deliveryReady: true, realPurchaseTested: false }, null, 2) + '\n');
 console.log(JSON.stringify({ upsellPages: files.length, route: pages[0].route, originalStylesUnchanged: true, paymentProvider: 'Cakto' }));

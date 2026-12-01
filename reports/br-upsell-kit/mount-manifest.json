@@ -38,7 +38,7 @@
     "/br/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
     "/br/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2"
   ],
-  "paymentIntegration": "Official Cakto buttons. Main checkout redirect awaits delivery content.",
-  "deliveryReady": false,
+  "paymentIntegration": "Official Cakto buttons. Main checkout redirect enabled; five Kit files published in paid Cakto Members V3 lesson on 2026-12-01.",
+  "deliveryReady": true,
   "realPurchaseTested": false
 }

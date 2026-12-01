@@ -10,6 +10,7 @@ dist/
 !.env.example
 reports/br/original-parity/debug-attempts/
 .data/
+outputs/kit-propostas-20261201/
 .vercel/
 reports/analytics/painel-test-*.png
 reports/analytics/neon-terms.png
