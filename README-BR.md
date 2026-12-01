@@ -62,6 +62,14 @@ O reconhecimento identificou os domínios `trilha-ugc.pages.dev`, `connect.faceb
 
 ## Backend e operação que não foram recuperados
 
+### Upsell 1 — Kit Propostas
+
+A cópia de `https://trilha-ugc.pages.dev/grazie/kit/` está em **`/br/grazie/kit/`**. O botão de retorno utiliza **`/br/grazie/`**, também recuperada como dependência da página. Fontes, cores, espaçamentos, conteúdo, marcas, preço de **R$ 47** e garantia de **30 dias** são os originais, sem reescrita de copy. A personalização por nome e categorias lê as chaves `ugc-br-*` do quiz brasileiro. Os termos e a página de arrependimento apontam para o `/br/`.
+
+Originais em `recovered/br-upsell-kit/`, montagem reproduzível em `mount_br_upsells.mjs` e hashes em `reports/br-upsell-kit/mount-manifest.json`. O build verifica que a copy e os estilos foram preservados. As páginas não são copiadas para o TikTok Shop.
+
+**Configuração de pagamento pendente:** o widget original é da Hotmart. Esta recuperação não cadastra uma oferta na Cakto nem altera os redirecionamentos do checkout atual. Textos que citam Hotmart e os dados da empresa original foram mantidos conforme o pedido de cópia exata. A conexão do upsell à Cakto e os dados operacionais devem ser ajustados quando esse passo for configurado. Os beacons legados de compra foram removidos; uma visita a essas páginas nunca conta como pagamento no GAL Pulse.
+
 O frontend publicado não inclui código privado das funções, banco de leads, chaves, modelos de email, webhooks ou arquivos do produto pago. O build expõe o identificador lógico `trilha-ugc-metricas`, mas isso não fornece schema, credenciais nem dados desse banco. A política menciona Cloudflare e Resend; esses serviços não foram restaurados nem presumidos a partir dessa menção.
 
 Os seguintes endpoints aparecem literalmente no bundle original. A função `kt` tenta `sendBeacon` e depois `fetch` com método POST, corpo JSON serializado e credenciais omitidas. Os nomes das funções e corpos completos estão em `reports/br/bundle-analysis.json`.

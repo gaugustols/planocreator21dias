@@ -77,7 +77,8 @@ function html(source,name){
   }
   return output;
 }
-for(const sourceFile of await filesBelow(sourceRoot)){
+// Post-purchase pages belong only to the Brazilian UGC offer.
+for(const sourceFile of await filesBelow(sourceRoot,{exclude:['grazie']})){
   const relative=path.relative(sourceRoot,sourceFile).split(path.sep).join('/'),target=path.join(targetRoot,relative),original=await readFile(sourceFile);let bytes=original,rendererUnchanged;
   if(/\.m?js$/i.test(relative)){const result=javascript(original.toString('utf8'),relative);bytes=Buffer.from(result.output);rendererUnchanged=result.rendererUnchanged;}
   else if(/\.html$/i.test(relative))bytes=Buffer.from(html(original.toString('utf8'),relative));

@@ -1,0 +1,30 @@
+{
+  "source": "https://trilha-ugc.pages.dev/grazie/kit/",
+  "price": "R$ 47",
+  "files": [
+    {
+      "route": "/br/grazie/kit/",
+      "source": "recovered/br-upsell-kit/index.html",
+      "file": "site/br/grazie/kit/index.html",
+      "sourceSha256": "2b2f559a2cf65c1fe9519cc4a152e42e86c9e7ca3cec32f99e92305ebe142479",
+      "sha256": "4a0bebca0c2ea0394f485ef52b51a6368c10fbde28ec30e79cf29fde9a41416f",
+      "visibleCopyUnchanged": true,
+      "stylesUnchanged": true
+    },
+    {
+      "route": "/br/grazie/",
+      "source": "recovered/br-upsell-kit/thanks.html",
+      "file": "site/br/grazie/index.html",
+      "sourceSha256": "4e357fe1cd24b10f816ccc8c16e9f5aeed2cee8795954ff759cc78190ed9510b",
+      "sha256": "db6d937ec3eec55de03f36fdcdf8fd88e67c1683f1b919f2189576ffb05a5f7f",
+      "visibleCopyUnchanged": true,
+      "stylesUnchanged": true
+    }
+  ],
+  "sharedAssets": [
+    "/br/favicon.svg",
+    "/br/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+    "/br/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2"
+  ],
+  "paymentIntegration": "Original Hotmart widget preserved; Cakto upsell not yet configured."
+}

@@ -18,6 +18,7 @@ for (const file of ['site/br/index.html', 'site/br/arrependimento/index.html']) 
   await writeFile(file, caktoCopy((await readFile(file, 'utf8')).replaceAll('GLE DIGITAL LTDA', brCompanyName)));
 }
 await (await import('./lib/remove-br-tracking.mjs')).removeBrTracking();
+await import('./mount_br_upsells.mjs');
 await mkdir('dist',{recursive:true});
 await cp('site','dist',{recursive:true});
 const original=await readFile('site/index.html','utf8');

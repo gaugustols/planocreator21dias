@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#F5F3EF"><title>Pedido recebido! A sua Trilha UGC está a caminho · Trilha UGC</title><link rel="icon" href="/favicon.svg">
+<script>
+// ==== THIS STEP OF THE POST-PURCHASE FUNNEL: the Kit (README «Funil pós-compra») ==================================
+// price: what this funnel step charges on Hotmart, as the page writes it after «R$» (Brazilian format, what she pays: '47',
+// '24,90'). It is the only place the page takes it from (the price line, the fallback button). The Kit Propostas offer:
+// R$ 47 (src/offers/br.ts prices.kit; a build with LAUNCH=1 checks it): '47'.
+// checkout: the Kit's ordinary Hotmart checkout link (https://pay.hotmart.com/...?off=<the same offer>), offered only
+// when the one-click buttons cannot work (no ?fsid from Hotmart, or no widget); '' = only «Ir para a minha Trilha».
+window.UGC_STEP = { step: 'kit', price: '47', checkout: '' };
+</script>
+<style>
+@font-face{font-family:'PJS';font-weight:200 800;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+2013,U+2014,U+2019,U+20AC}
+@font-face{font-family:'PJS';font-weight:200 800;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2-variations');unicode-range:U+0100-02AF}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:'PJS',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#2a0e2f;background:#f5f3ef;min-height:100vh;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding:28px 20px 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff6088,#db2763);display:grid;place-items:center}.logo i{width:11px;height:18px;border:2.4px solid #fff;border-radius:4px;display:block}
+.ok{display:inline-flex;align-items:center;gap:7px;margin:24px 0 0;padding:6px 12px 6px 8px;border-radius:999px;background:#e3f4e9;color:#14613a;font-size:13.5px;font-weight:800}.ok svg{width:17px;height:17px;flex:none}
+.tag{margin:24px 0 0;font-size:16.5px;font-weight:800;color:#b51b4f}
+h1{font-size:30px;line-height:1.12;letter-spacing:-.02em;margin:12px 0 12px}p,li{font-size:16.5px;line-height:1.6;color:#4b2752}strong,b{color:#2a0e2f}
+.card{background:#fff;border:1px solid #efdfe7;border-radius:20px;padding:18px;margin:18px 0;box-shadow:0 6px 18px rgba(42,14,47,.05)}.card p{margin:0 0 10px}
+.label{margin:0 0 6px;font-size:12.5px;line-height:1.3;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#b51b4f}
+.gifts{list-style:none;margin:4px 0 8px;padding:0}.gifts li{margin:0;padding:12px 0;border-top:1px solid #f3e7ed}.gifts li:first-child{border-top:0;padding-top:4px}
+.gifts small{display:block;margin-bottom:2px;font-size:12px;line-height:1.4;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a6b90}
+.gifts a{color:#b51b4f;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.keep{font-size:14.5px!important;color:#765a7c!important;margin:0!important}
+.bridge{margin:24px 0 0}.bridge p{margin:0}.ask{margin-top:10px!important;font-size:20px!important;line-height:1.3!important;font-weight:800;color:#2a0e2f!important}
+.offer h2{font-size:22px;line-height:1.22;letter-spacing:-.01em;margin:0 0 4px;color:#2a0e2f}.offer ul{padding-left:20px;margin:10px 0 12px}.offer li{margin:9px 0}
+.price{margin:18px 0 8px!important;font-size:15px!important;line-height:1.45!important;color:#4b2752}.price b{display:block;font-size:30px;line-height:1.15;letter-spacing:-.02em}.price .sep{display:none}.price .terms{display:block;margin-top:2px}
+.fine{font-size:14px!important;line-height:1.55!important;color:#6d5073!important;margin:0!important}
+.widget{margin:16px 0 0}.after{font-size:14.5px!important;color:#6d5073!important;margin:12px 0 0!important;text-align:center}
+.fallback{background:#fff;border:1.5px dashed #dcc2d0;border-radius:18px;padding:16px;margin:18px 0}.fallback p{margin:0;font-size:15.5px}.fallback.quiet{background:none;border:0;padding:0;margin:14px 0 0;text-align:center}.fallback.quiet p{font-size:14.5px;color:#6d5073}.fallback.quiet .btn{display:inline-block;margin:2px 0 0;padding:11px 6px;background:none;box-shadow:none;color:#b51b4f;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.btn{display:block;text-align:center;background:linear-gradient(180deg,#f43f6f,#db2763);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:17px 20px;border-radius:16px;margin:14px 0 4px;box-shadow:0 10px 22px rgba(219,39,99,.28)}
+.alt{margin-top:16px!important;font-size:14.5px!important;color:#6d5073!important}
+.btn2{display:block;text-align:center;background:#fff;color:#2a0e2f;text-decoration:none;font-weight:800;font-size:16px;padding:14px 18px;border-radius:14px;border:1.5px solid #2a0e2f;margin:10px 0 2px}
+footer{margin-top:34px;border-top:1px solid #efdfe7;padding-top:16px}footer p{margin:0;font-size:12.5px;line-height:1.7;color:#765a7c}footer p+p{margin-top:8px}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}footer nav a{display:inline-block;padding:12px 2px;font-size:14px;line-height:20px;font-weight:700;color:#b51b4f;text-decoration:underline;text-underline-offset:3px}
+</style></head><body><main>
+<div class="brand"><span class="logo"><i></i></span>Trilha UGC</div>
+
+<p class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1e8a4c"/><path d="M4.4 8.3l2.3 2.3 4.9-4.9" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Pedido recebido</p>
+<h1>Pronto<span data-nome></span>! A sua Trilha UGC 21 Dias está a caminho.</h1>
+<p>O acesso chega pelo e-mail da Hotmart assim que o pagamento é confirmado (no cartão e no Pix, em poucos minutos). <strong>O seu pedido da Trilha já está feito e não depende desta escolha.</strong></p>
+<section class="card" aria-labelledby="regalo">
+<h2 class="label" id="regalo">O seu presente</h2>
+<p data-gift-intro>Três marcas para começar, de três categorias diferentes:</p>
+<ul class="gifts" data-gifts>
+<li><small>Beleza e skincare</small><strong>Skence</strong>, skincare vegano, com foco em séruns faciais. Onde se apresentar: programa para creators → <a href="https://skence.com.br/pages/skence-creators" target="_blank" rel="noopener">skence.com.br/<wbr>pages/<wbr>skence-creators</a></li>
+<li><small>Cozinha e café</small><strong>Coffee++</strong>, cafés especiais em grão, moídos e em cápsulas. Onde se apresentar: programa para creators → <a href="https://coffeemais.com/pages/seja-uma-influencer-coffee-mais" target="_blank" rel="noopener">coffeemais.com/<wbr>pages/<wbr>seja-uma-influencer-coffee-mais</a></li>
+<li><small>Pets</small><strong>Petsko</strong>, petiscos e mordedores naturais para cães. Onde se apresentar: e-mail da página de contato → <a href="https://www.petsko.com.br/contato" target="_blank" rel="noopener">petsko.com.br/<wbr>contato</a></li>
+</ul>
+<p class="keep">O presente é seu, qualquer que seja a sua escolha aqui embaixo.</p>
+</section>
+<div class="bridge">
+<p>O Dia 15 da Trilha é «A lista das 20 marcas»: 40 minutos para achar uma por uma, com o contato público de cada uma.</p>
+<p class="ask">Quer pular a pesquisa?</p>
+</div>
+
+<section class="card offer" aria-label="Kit Propostas">
+<p class="label">Kit Propostas</p>
+<h2>60 marcas brasileiras prontas, com o canal para você se apresentar</h2>
+<ul>
+<li>60 marcas divididas nas 8 categorias do quiz<span data-cats>, da beleza à tecnologia.</span></li>
+<li>Para cada uma: o que vende, o site, o perfil no Instagram e o canal para se apresentar (programa para creators, formulário ou e-mail)</li>
+<li>Uma lista para filtrar por categoria, até pelo celular, com colunas para marcar para quem você escreveu e quem respondeu</li>
+</ul>
+<p><strong>E mais:</strong> 40 prompts prontos para ChatGPT, Gemini ou Copilot, até na versão gratuita, para escrever a mensagem para a marca e os roteiros (15, 30 e 60 segundos).</p>
+<p class="price"><b data-price></b><span class="terms"><span class="sep"> · </span>pagamento único</span></p>
+<p class="fine">O Kit é cobrado à parte, só se você confirmar no botão. No cartão, ele aparece na fatura como TRILHAUGCKIT.</p>
+<!-- FUNNEL SCRIPT: byte-identical in public/grazie/kit/ and public/grazie/marche/ (scripts/funil-check.mjs checks it). It stays here, ABOVE the widget slot: Hotmart's library in the slot blocks the page while it downloads. -->
+<script>
+// The pages of the post-purchase funnel (README «Funil pós-compra»). Reads window.UGC_STEP (top of the page) and, in
+// this tab only (sessionStorage, written by the quiz): her first name (ugc-nome-v1) and the quiz categories
+// (ugc-funnel-v1 answers.categorie, in the order she tapped them). Without them: the generic version.
+//  - It runs above the widget slot: Hotmart's library (in the slot, no async) holds the parser while it downloads, so the
+//    page above it (the version, the name, the gifts, the categories, the price) is filled before that wait. What sits
+//    below the slot (the lines under the buttons, «Não está vendo os botões…») is done once the page is parsed
+//    (DOMContentLoaded: Hotmart's snippet has run by then).
+//  - /grazie/kit/ writes ugc-kit-v1; /grazie/marche/ is the second chance (b) when the Kit page came before it in this tab.
+//  - The one-click buttons are Hotmart's widget (the HOTMART_WIDGET_* slot). «Não está vendo os botões…» shows when they cannot
+//    work: no ?fsid from Hotmart (the ordinary checkout link offered too), no widget pasted, no widget iframe after 8 s,
+//    or the page seen again with the same fsid (reload, back: Hotmart may answer with an error there).
+//  - Like /grazie/, with ?fsid only: the purchase mark of the tab (ugc-bought-v1), the dashboard's purchase beacon and
+//    the stop of the emails (/api/lead/acquisto), since she may close the tab here; plus one view of the step per tab
+//    (/api/funil, a direct visit as fsid 0) for the take rate. Never the name or the email in a request or an href.
+(function () {
+  var C = window.UGC_STEP || {};
+  var STEP = C.step === 'kit' ? 'kit' : 'marche';
+  // quiz option ids and labels (src/content/pt.ts), brands per category and the gift (docs/produto-br/extra/extra-3-marcas-brasileiras.csv)
+  var CATS = {
+    bellezza: ['Beleza e skincare', 8, 'Skence', 'skincare vegano, com foco em séruns faciais', 'programa para creators', 'https://skence.com.br/pages/skence-creators'],
+    casa: ['Casa e limpeza', 8, 'Positiv.a', 'produtos de limpeza e higiene naturais e biodegradáveis', 'formulário de parcerias', 'https://lp.positiva.eco.br/parcerias-positivas'],
+    cucina: ['Cozinha e café', 8, 'Coffee++', 'cafés especiais em grão, moídos e em cápsulas', 'programa para creators', 'https://coffeemais.com/pages/seja-uma-influencer-coffee-mais'],
+    moda: ['Moda e acessórios', 8, 'Hope', 'lingerie, pijamas e moda íntima', 'programa para creators', 'https://www.hopeoficial.com.br/creators'],
+    famiglia: ['Crianças e família', 7, 'Lackto', 'joias feitas com leite materno', 'programa de parceiras', 'https://lacktobrasil.com.br/pages/inscricao-parceiras'],
+    animali: ['Pets', 7, 'Petsko', 'petiscos e mordedores naturais para cães', 'e-mail da página de contato', 'https://www.petsko.com.br/contato'],
+    benessere: ['Esporte e bem-estar', 7, 'Arm Fitness', 'moda fitness feminina: leggings, tops e conjuntos', 'programa para creators', 'https://www.armfitness.com.br/squad-arm'],
+    tech: ['Tecnologia e gadgets', 7, 'Comfy', 'cadeiras ergonômicas e acessórios para home office', 'programa para creators', 'https://www.comfy.com.br/influenciadores']
+  };
+  var FORWARD = /^(utm_[a-z0-9_]+|src|sck|xcod)$/i;
+  var SEP = 'hQwK21wXxR'; // Utmify's separator for Hotmart (src/lib/tracking.ts withXcod)
+  var KIT_FRESH = 2 * 3600 * 1000;
+  var WIDGET_WAIT = 8000;
+
+  function each(sel, fn) { var list = document.querySelectorAll(sel); for (var i = 0; i < list.length; i++) fn(list[i]); }
+  function read(key) { try { var raw = sessionStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+  function write(key, value) { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ } }
+  function local(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function param(name) {
+    var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return ''; }
+  }
+  /** Portuguese list: «a», «a e b», «a, b e c». */
+  function joinIt(items) { return items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + ' e ' + items[items.length - 1]; }
+  /** The first name of the quiz (the rule of src/lib/nome.ts): letters, spaces and apostrophes, 2 to 30 characters. */
+  function validName(value) {
+    if (typeof value !== 'string') return false;
+    var re;
+    try { re = new RegExp("^\\p{L}+(?:[ ']\\p{L}+)*$", 'u'); } catch (e) { re = /^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/; }
+    var length = value.length;
+    try { length = Array.from(value).length; } catch (e) { /* old browser */ }
+    return length >= 2 && length <= 30 && re.test(value);
+  }
+
+  // ---- what the tab knows: the name, the categories, where she comes from
+  var nome = read('ugc-nome-v1');
+  if (!validName(nome)) nome = '';
+  var picked = [];
+  var funnel = read('ugc-funnel-v1');
+  var answers = funnel && funnel.answers && funnel.answers.categorie;
+  if (Object.prototype.toString.call(answers) === '[object Array]') {
+    for (var i = 0; i < answers.length; i++) {
+      var id = answers[i];
+      if (typeof id === 'string' && Object.prototype.hasOwnProperty.call(CATS, id) && picked.indexOf(id) < 0) picked.push(id);
+    }
+  }
+  var quiz = picked.length > 0;
+  var fsid = param('fsid');
+  var now = Date.now();
+  var kit = read('ugc-kit-v1');
+  var ver = STEP === 'marche' && kit && typeof kit.t === 'number' && now - kit.t < KIT_FRESH && now - kit.t > -60000 ? 'b' : 'a';
+  var MINE = STEP === 'kit' ? 'ugc-kit-v1' : 'ugc-marche-v1';
+  var seen = read(MINE);
+  var navType = '';
+  try { var nav = performance.getEntriesByType('navigation')[0]; navType = (nav && nav.type) || ''; } catch (e) { /* old browser */ }
+  var again = Boolean(fsid && seen && seen.f === fsid) || navType === 'reload' || navType === 'back_forward';
+  write(MINE, { t: now, f: fsid });
+
+  // ---- the page: price, version, name, gift, categories (fill runs again below the slot, for the elements there)
+  var price = String(C.price || '').trim();
+  function fill() {
+    each('[data-price]', function (el) { el.textContent = 'R$ ' + price; });
+    each('[data-ver]', function (el) { el.hidden = el.getAttribute('data-ver') !== ver; });
+  }
+  fill();
+  if (nome) each('[data-nome]', function (el) { el.textContent = ', ' + nome; });
+  if (quiz) {
+    var total = 0;
+    var parts = [];
+    for (var j = 0; j < picked.length; j++) {
+      var c = CATS[picked[j]];
+      total += c[1];
+      parts.push(c[1] + ' de ' + c[0]);
+    }
+    var k = picked.length;
+    var all = k === Object.keys(CATS).length; // every category: «60 são das 8 categorias que você escolheu» would repeat the line
+    var line = k === 1 ? total + ' são da categoria que você escolheu, ' + CATS[picked[0]][0] + '.'
+      : k <= 3 ? total + ' são das suas categorias: ' + joinIt(parts) + '.'
+      : total + ' são das ' + k + ' categorias que você escolheu.';
+    each('[data-cats]', function (el) { el.textContent = all ? ': você escolheu todas.' : '. ' + line; });
+    each('[data-cats-b]', function (el) {
+      el.textContent = all ? 'Todas as ' + total + ' são das suas categorias.' : total + (k === 1 ? ' são da sua categoria.' : ' são das suas categorias.');
+      el.hidden = false;
+    });
+    each('[data-gift-intro]', function (el) {
+      el.textContent = k <= 3 ? 'As primeiras marcas para você escrever, uma de cada categoria que você escolheu:' : 'As primeiras marcas para você escrever, uma de cada uma das três primeiras categorias que você escolheu:';
+    });
+    each('[data-gifts]', function (list) {
+      while (list.firstChild) list.removeChild(list.firstChild);
+      for (var g = 0; g < Math.min(3, picked.length); g++) {
+        var d = CATS[picked[g]];
+        var li = document.createElement('li');
+        var small = document.createElement('small');
+        small.textContent = d[0];
+        var brand = document.createElement('strong');
+        brand.textContent = d[2];
+        var a = document.createElement('a');
+        a.href = d[5];
+        a.target = '_blank';
+        a.rel = 'noopener';
+        // the address without https://www. and the last slash; a line may break after each slash (never mid-word)
+        var path = d[5].replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').split('/');
+        for (var q = 0; q < path.length; q++) {
+          if (q) {
+            a.appendChild(document.createTextNode('/'));
+            a.appendChild(document.createElement('wbr'));
+          }
+          a.appendChild(document.createTextNode(path[q]));
+        }
+        li.appendChild(small);
+        li.appendChild(brand);
+        li.appendChild(document.createTextNode(', ' + d[3] + '. Onde se apresentar: ' + d[4] + ' → '));
+        li.appendChild(a);
+        list.appendChild(li);
+      }
+    });
+  }
+
+  // ---- with ?fsid (she paid on Hotmart): what /grazie/ does; then the view of this step (a direct visit too, as f 0)
+  var robot = navigator.webdriver && local('ugc-m-force') !== '1';
+  if (fsid) {
+    try { sessionStorage.setItem('ugc-bought-v1', JSON.stringify(now)); } catch (e) { /* private mode */ }
+    try {
+      var v = read('ugc-m-v1');
+      if (v && v.sid && !v.buy && local('ugc-m-off') !== '1' && !robot) {
+        v.buy = 1;
+        write('ugc-m-v1', v);
+        navigator.sendBeacon('/api/q', JSON.stringify({ s: v.sid, m: v.meta, e: [[0,'purchase','grazie','ok',null]] }));
+      }
+    } catch (e) { /* the beacon is a bonus */ }
+    try {
+      var l = read('ugc-email-v1');
+      if (l && /^[a-f0-9]{24}$/.test(l.id) && l.sent && !l.buy && !robot) {
+        l.buy = 1;
+        write('ugc-email-v1', l);
+        var body = JSON.stringify({ id: l.id, page: 'ok' });
+        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/lead/acquisto', body))) fetch('/api/lead/acquisto', { method: 'POST', body: body, keepalive: true, credentials: 'omit' }).catch(function () {});
+      }
+    } catch (e) { /* idem */ }
+  }
+  try {
+    if (!again && !robot && local('ugc-m-off') !== '1') {
+      var bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      var vid = '';
+      for (var b = 0; b < bytes.length; b++) vid += (bytes[b] < 16 ? '0' : '') + bytes[b].toString(16);
+      var src = (read('ugc-utm-v1') || {}).utm_source;
+      var test = /^qa/i.test(typeof src === 'string' ? src : '') || /^qa/i.test(param('sck'));
+      navigator.sendBeacon('/api/funil', JSON.stringify({ v: vid, s: STEP, x: ver, f: fsid ? 1 : 0, q: quiz ? 1 : 0, t: test ? 1 : 0 }));
+    }
+  } catch (e) { /* idem */ }
+
+  // ---- the one-click widget, or «Não está vendo os botões…»: once the slot below is parsed (Hotmart's snippet has run)
+  function widgetOrFallback() {
+    fill(); // the elements below the slot: the version's lines under the buttons, the price of the ordinary checkout
+    var checkout = typeof C.checkout === 'string' && /^https:\/\/pay\.hotmart\.com\/[^\s"<>]+$/.test(C.checkout) ? C.checkout : '';
+    var widget = document.getElementById('widget');
+    var box = document.getElementById('hotmart-sales-funnel');
+    var fallback = document.getElementById('fallback');
+    var alt = document.getElementById('alt');
+    var altLink = document.getElementById('alt-link');
+    function decorate(href) {
+      // the ordinary checkout keeps the campaign: the quiz tab's UTMs, then the page's own (Hotmart adds sck), xcod/sck
+      try {
+        var url = new URL(href);
+        var found = {};
+        var utm = read('ugc-utm-v1') || {};
+        for (var key in utm) if (Object.prototype.hasOwnProperty.call(utm, key) && FORWARD.test(key) && typeof utm[key] === 'string' && utm[key]) found[key] = utm[key];
+        var pairs = location.search.replace(/^\?/, '').split('&');
+        for (var p = 0; p < pairs.length; p++) {
+          var at = pairs[p].indexOf('=');
+          if (at < 1) continue;
+          try {
+            var name = decodeURIComponent(pairs[p].slice(0, at));
+            var value = decodeURIComponent(pairs[p].slice(at + 1).replace(/\+/g, ' '));
+            if (FORWARD.test(name) && value) found[name] = value;
+          } catch (e) { /* malformed */ }
+        }
+        for (var f in found) if (!url.searchParams.has(f)) url.searchParams.set(f, found[f]);
+        if (!url.searchParams.get('xcod')) {
+          var u5 = ['utm_source', 'utm_campaign', 'utm_medium', 'utm_content', 'utm_term'].map(function (x) { return url.searchParams.get(x) || ''; });
+          var xcod = u5[0] ? u5.join(SEP) : url.searchParams.get('sck') || '';
+          if (xcod) {
+            url.searchParams.set('xcod', xcod);
+            if (!url.searchParams.get('sck')) url.searchParams.set('sck', xcod);
+          }
+        }
+        return url.toString();
+      } catch (e) {
+        return href;
+      }
+    }
+    /** quiet: the widget is there (the page seen again): a plain link under its buttons, never louder than they are */
+    function showFallback(withCheckout, quiet) {
+      fallback.hidden = false;
+      fallback.className = quiet ? 'fallback quiet' : 'fallback';
+      if (withCheckout && checkout) alt.hidden = false;
+    }
+    if (checkout) {
+      altLink.href = decorate(checkout);
+      altLink.addEventListener('click', function (event) {
+        // her address only now, on the way out (the quiz's prefill: src/lib/tracking.ts goToCheckout)
+        var lead = read('ugc-email-v1');
+        if (!lead || typeof lead.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return;
+        try {
+          var url = new URL(altLink.href);
+          url.searchParams.set('email', lead.email);
+          event.preventDefault();
+          location.assign(url.toString());
+        } catch (e) { /* the link as it is */ }
+      });
+    }
+    if (!fsid) {
+      widget.hidden = true; // without Hotmart's fsid the widget can only say that there is no purchase in progress
+      showFallback(true);
+    } else if (!box) {
+      showFallback(true); // the widget is not pasted yet
+    } else {
+      if (again) showFallback(false, true);
+      var since = Date.now(); // 8 s from here: Hotmart's snippet has run, however long its library took to arrive
+      (function wait() {
+        if (box.querySelector('iframe')) return;
+        if (Date.now() - since > WIDGET_WAIT) return showFallback(!again, false);
+        setTimeout(wait, 400);
+      })();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', widgetOrFallback);
+  else widgetOrFallback();
+})();
+</script>
+<div class="widget" id="widget">
+<!-- HOTMART_WIDGET_KIT: paste the WHOLE widget code of the funnel step «Kit Propostas» (Hotmart › Ferramentas › Funil de Vendas › Ações › Editar etapas › the step's </> icon) on the empty line below, between this line and /HOTMART_WIDGET_KIT; or run node scripts/hotmart-widget.mjs kit <file with the code>. README «Funil pós-compra». -->
+<!-- HOTMART - Sales Funnel Widget -->
+<!--- sales funnel container --->
+<div id="hotmart-sales-funnel"></div>
+
+<!--- script load and setup --->
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>
+checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+</script>
+<!-- HOTMART - Sales Funnel Widget -->
+<!-- /HOTMART_WIDGET_KIT -->
+</div>
+<p class="after">30 dias de garantia também no Kit.</p>
+</section>
+
+<div class="fallback" id="fallback" hidden>
+<p><strong>Não está vendo os botões aqui em cima?</strong> Sem problema: o seu pedido da Trilha já está feito.</p>
+<a class="btn" href="/grazie/">Ir para a minha Trilha →</a>
+<div id="alt" hidden>
+<p class="alt">Ainda quer o Kit? Você também pode comprar com um pagamento normal na Hotmart.</p>
+<a class="btn2" id="alt-link" href="/grazie/">Comprar o Kit na Hotmart · <span data-price></span></a>
+</div>
+</div>
+
+<footer><p>Oferta opcional para quem comprou a Trilha UGC 21 Dias. As marcas não sabem que estão na lista: não são ofertas de emprego nem contatos garantidos, e nenhum ganho é garantido. Lista levantada em outubro de 2026, em fontes públicas.</p>
+<p>Trilha UGC é uma marca da GLE DIGITAL LTDA · Sede: Avenida Mafra, 453, Quadra 211, Lote 16, Setor 02, Piçarras, Guaratuba-PR, CEP 83280-000, Brasil · CNPJ 58.857.150/0001-04 · E-mail: supporto@piano-ugc.com · Pagamentos processados pela Hotmart.</p>
+<nav><a href="/#termini" target="_blank" rel="noopener">Termos</a><a href="/#privacy" target="_blank" rel="noopener">Privacidade</a><a href="/arrependimento/" target="_blank" rel="noopener">Desistir da compra</a></nav></footer>
+</main>
+</body></html>
