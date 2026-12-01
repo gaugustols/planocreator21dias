@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 // components for payments. Never infer a purchase from visiting these pages.
 const pages = [
   { source: 'index.html', route: '/br/grazie/kit/', file: 'grazie/kit/index.html', embed: 'cakto-upsell.html', offer: '34ba4oh', total: 47, next: '/br/grazie/marche/' },
-  { source: 'downsell.html', route: '/br/grazie/marche/', file: 'grazie/marche/index.html', embed: 'cakto-downsell.html', offer: 'nxdvq6e', total: 27, next: 'https://app.cakto.com.br/auth/login/' },
+  { source: 'downsell.html', route: '/br/grazie/marche/', file: 'grazie/marche/index.html', embed: 'cakto-downsell.html', offer: 'nxdvq6e', total: 27, next: '/br/grazie/' },
   { source: 'thanks.html', route: '/br/grazie/', file: 'grazie/index.html' },
 ];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -59,6 +59,10 @@ for (const page of pages) {
     output = output.replace(/  var seen = read\(MINE\);[\s\S]*?  write\(MINE, \{ t: now, f: fsid \}\);/, '  write(MINE, { t: now });');
   } else {
     output = output.replace(/<script>\s*\/\/ A purchase in this tab[\s\S]*?<\/script>/, '<!-- Confirmed payments are handled by the server webhook. -->');
+    output = output
+      .replace('<li><strong>Salve o nosso endereço.</strong> Adicione supporto@piano-ugc.com aos seus contatos, para as nossas respostas não caírem no spam.</li>', '<li><strong>Acesse seus produtos.</strong> Entre na área de membros da Cakto com o mesmo e-mail usado na compra para encontrar os produtos que você adquiriu.</li>')
+      .replace('Chega um e-mail de acesso para cada extra, na mesma caixa de entrada: estão todos na sua área de membros da Hotmart.', 'Os produtos extras que você comprou também ficam disponíveis na sua área de membros da Cakto. Use o mesmo e-mail da compra para acessar.')
+      .replace(/<footer><p>Trilha UGC é uma marca da GLE DIGITAL LTDA[\s\S]*?<\/p>/, '<footer><p>Trilha UGC é uma marca da GAL NEGOCIOS DIGITAIS LTDA</p>');
   }
   output = output
     .replace(/\b(href|src)=(['"])\/(?!\/|br\/)/g, '$1=$2/br/')
