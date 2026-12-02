@@ -64,6 +64,8 @@ O reconhecimento identificou os domínios `trilha-ugc.pages.dev`, `connect.faceb
 
 ### Upsell 1 — Kit Propostas
 
+**Migração para a conta validada (02/12/2026), em andamento:** Trilha, order bump e Kit foram cadastrados na nova conta. A entrega paga do Kit foi publicada com os cinco arquivos. Os checkouts novos foram conferidos à vista: R$ 29,90 na Trilha, R$ 24,90 na recuperação, R$ 47 no Kit e R$ 27 no downsell. O adicional de 24 roteiros e 100 ganchos foi vinculado, desmarcado por padrão. O GAL Pulse aceita também o ID da nova Trilha, preservando o histórico. Os links públicos do quiz continuam na conta anterior até copiar as entregas da Trilha e do order bump e concluir os webhooks. A integração UTMify já existente na conta validada retornou `404 API_CREDENTIAL_NOT_FOUND`; não foi substituída ou excluída. IDs, links e pendências estão em `reports/br-upsell-kit/account-migration.json`. Nenhuma compra real foi concluída.
+
 A cópia de `https://trilha-ugc.pages.dev/grazie/kit/` está em **`/br/grazie/kit/`**. A confirmação recuperada está em **`/br/grazie/`** e o downsell em **`/br/grazie/marche/`**. Fontes, cores, espaçamentos, marcas, preço de **R$ 47** e garantia de **30 dias** são os originais. A personalização por nome e categorias lê as chaves `ugc-br-*` do quiz brasileiro. Os termos e a página de arrependimento apontam para o `/br/`.
 
 Originais em `recovered/br-upsell-kit/`, montagem reproduzível em `mount_br_upsells.mjs` e hashes em `reports/br-upsell-kit/mount-manifest.json`. O build verifica a preservação do CSS original; `node --test tests/br-upsells.test.mjs` confere as ofertas, destinos, scripts, garantia e ausência de eventos legados de compra. As páginas não são copiadas para o TikTok Shop.

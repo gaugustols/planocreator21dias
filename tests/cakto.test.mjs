@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdtemp,rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { caktoProduct,caktoOffer } from '../analytics/cakto.mjs';
+import { caktoProduct,caktoMigratedProduct,caktoOffer,validateCakto } from '../analytics/cakto.mjs';
 import { purchaseConnected } from '../analytics/purchases.mjs';
 
 const tmp=await mkdtemp(path.join(os.tmpdir(),'gal-cakto-test-'));
@@ -44,9 +44,13 @@ test('Cakto approved payment pipeline stays authenticated, product-scoped and id
     for(const changes of [{paidAt:null},{paidAt:'bad-date'},{paidAt:new Date(Date.now()+3600000).toISOString()},{customer:{email:'invalid'}},{id:''}])assert.equal((await req('cakto',payment(changes))).status,400);
     assert.equal((await db.query('SELECT id FROM qa_purchases')).length,0);
   });
-  await t.test('one approved transaction links its email to the real visit and appears once in GAL Pulse',async()=>{
+  await t.test('both account IDs validate against the same quiz without admitting the migrated extras',()=>{
+    for(const id of [caktoProduct,caktoMigratedProduct]) assert.equal(validateCakto(payment({product:{id}})).offer,caktoOffer);
+    for(const id of ['7a309e10-e1ad-43ff-bb72-b5a81dcae92c','995f6d1c-f794-4c77-a875-9612da08d1e7']) assert.equal(validateCakto(payment({product:{id}})).ignored,true);
+  });
+  await t.test('one approved transaction from the validated account links its email to the real visit and appears once in GAL Pulse',async()=>{
     const session=await lead('buyer@example.com');await lead('buyer@example.com',{qa:true});
-    const body=payment({customer:{email:'  BUYER@example.com  '}}),r=await req('cakto',body);
+    const body=payment({product:{id:caktoMigratedProduct},customer:{email:'  BUYER@example.com  '}}),r=await req('cakto',body);
     assert.equal(r.status,202);assert.equal(r.data.linked,true);await req('cakto',body);
     const [p]=await db.query('SELECT * FROM qa_purchases');assert.equal(p.visit_id,session);assert.equal(p.qa,0);
     assert.equal((await db.query('SELECT * FROM qa_purchases')).length,1);

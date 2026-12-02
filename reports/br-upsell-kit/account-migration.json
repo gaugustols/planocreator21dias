@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-02",
+  "status": "in-progress",
+  "checkoutCutoverPublished": false,
+  "publicCheckoutTotalsVerified": true,
+  "verifiedInstallments": 1,
+  "products": {
+    "main": {
+      "id": "bf19b812-2212-41ae-8ba1-64801dacd65d",
+      "checkout": "https://pay.cakto.com.br/v8qxm9z_1402518",
+      "basePrice": 28.91,
+      "targetTotal": 29.90,
+      "discountCheckout": "https://pay.cakto.com.br/vo43ibm",
+      "discountBasePrice": 23.91,
+      "discountTargetTotal": 24.90,
+      "deliveryFilesMigrated": false,
+      "postPurchaseUrl": "https://planocreator21dias.vercel.app/br/grazie/kit/",
+      "upsellInstallments": 1
+    },
+    "bump": {
+      "id": "7a309e10-e1ad-43ff-bb72-b5a81dcae92c",
+      "name": "24 roteiros prontos + 100 ganchos novos",
+      "basePrice": 19.90,
+      "linkedToMainCheckout": true,
+      "preselected": false,
+      "deliveryFilesMigrated": false
+    },
+    "kit": {
+      "id": "995f6d1c-f794-4c77-a875-9612da08d1e7",
+      "checkout": "https://pay.cakto.com.br/48v4wt6_1402522",
+      "upsellOfferCode": "48v4wt6",
+      "basePrice": 46.01,
+      "targetTotal": 47,
+      "downsellCheckout": "https://pay.cakto.com.br/nqoyjf9",
+      "downsellOfferCode": "nqoyjf9",
+      "downsellBasePrice": 26.01,
+      "downsellTargetTotal": 27,
+      "deliveryFilesMigrated": true,
+      "publishedPaidLessons": 1,
+      "attachments": 5,
+      "immediateAccessEmail": true
+    }
+  },
+  "integrations": {
+    "galPulseAdapterLocalTestsPassed": 6,
+    "galPulseWebhookCreated": false,
+    "galPulseWebhookFormPrepared": true,
+    "productionWebhookSecretRetrievable": false,
+    "utmifyExistingCredentialTest": "404 API_CREDENTIAL_NOT_FOUND",
+    "utmifyConfigured": false
+  },
+  "realPurchaseTested": false,
+  "pending": [
+    "Copy the main course and order-bump delivery from the old account; they are not in the local workspace and the validated account cannot open the old product editor.",
+    "Recover the valid existing UTMify token or obtain approval for credential replacement.",
+    "Configure the new GAL Pulse webhook with the existing production secret.",
+    "Migrate the official button offer IDs and checkout URLs in the staged frontend.",
+    "Publish the checkout cutover only after delivery and integration checks."
+  ]
+}

@@ -1,7 +1,10 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-// Only the Brazilian UGC product is connected. Bumps and other offers are separate products.
+// Both accounts refer to the same Brazilian UGC course. Retain the legacy ID
+// for historical replays; bumps and Kit offers remain separate products.
 export const caktoProduct = 'a7e4f068-c59b-4305-ba49-dba1039aadf0';
+export const caktoMigratedProduct = 'bf19b812-2212-41ae-8ba1-64801dacd65d';
+const caktoProducts = new Set([caktoProduct, caktoMigratedProduct]);
 export const caktoOffer = 'eadac57a-f391-4956-9f72-681a7c3633e6';
 const fail = (status, message) => Object.assign(Error(message), { status });
 export const caktoConfigured = () => process.env.CAKTO_ENABLED === '1' && process.env.CAKTO_WEBHOOK_SECRET?.length >= 32;
@@ -14,7 +17,7 @@ export function validateCakto(data) {
   if (!timingSafeEqual(createHash('sha256').update(supplied).digest(), createHash('sha256').update(expected).digest())) throw fail(403, 'Autenticação inválida.');
   const order = data.data;
   if (!order || typeof order !== 'object' || Array.isArray(order)) throw fail(400, 'Pedido inválido.');
-  if (order.product?.id !== caktoProduct) return { ignored: true, reason: 'other-product' };
+  if (!caktoProducts.has(order.product?.id)) return { ignored: true, reason: 'other-product' };
   if (data.event !== 'purchase_approved' || order.status !== 'paid') return { ignored: true, reason: 'not-approved' };
   if (order.offer_type !== 'main' || order.parent_order) return { ignored: true, reason: 'not-main-product' };
   // A provider test or a QA campaign must never become a real sale in the dashboard.
