@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 // Retain the recovered layouts and personalization; use Cakto's generated
 // components for payments. Never infer a purchase from visiting these pages.
 const pages = [
-  { source: 'index.html', route: '/br/grazie/kit/', file: 'grazie/kit/index.html', embed: 'cakto-upsell.html', offer: '34ba4oh', total: 47, next: '/br/grazie/marche/' },
-  { source: 'downsell.html', route: '/br/grazie/marche/', file: 'grazie/marche/index.html', embed: 'cakto-downsell.html', offer: 'nxdvq6e', total: 27, next: '/br/grazie/' },
+  { source: 'index.html', route: '/br/grazie/kit/', file: 'grazie/kit/index.html', embed: 'cakto-upsell.html', offer: '48v4wt6', total: 47, next: '/br/grazie/marche/' },
+  { source: 'downsell.html', route: '/br/grazie/marche/', file: 'grazie/marche/index.html', embed: 'cakto-downsell.html', offer: 'nqoyjf9', total: 27, next: '/br/grazie/' },
   { source: 'thanks.html', route: '/br/grazie/', file: 'grazie/index.html' },
 ];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -90,5 +90,5 @@ cakto-upsell-reject::part(button){width:100%;box-sizing:border-box;font-family:i
 const sharedAssets = ['/br/favicon.svg', '/br/fonts/plus-jakarta-sans-latin-wght-normal.woff2', '/br/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2'];
 for (const asset of sharedAssets) await readFile('site' + asset);
 await mkdir('reports/br-upsell-kit', { recursive: true });
-await writeFile('reports/br-upsell-kit/mount-manifest.json', JSON.stringify({ source: 'https://trilha-ugc.pages.dev/grazie/kit/', files, sharedAssets, paymentIntegration: 'Official Cakto buttons. Main checkout redirect enabled; five Kit files published in paid Cakto Members V3 lesson on 2026-12-01.', deliveryReady: true, realPurchaseTested: false }, null, 2) + '\n');
+await writeFile('reports/br-upsell-kit/mount-manifest.json', JSON.stringify({ source: 'https://trilha-ugc.pages.dev/grazie/kit/', files, sharedAssets, paymentIntegration: 'Official Cakto buttons for validated account. Main course: 12 ebooks; order bump: 1 ebook; Kit: 5 paid lesson attachments. Delivery imported and persisted on 2026-12-02.', deliveryReady: true, realPurchaseTested: false }, null, 2) + '\n');
 console.log(JSON.stringify({ upsellPages: files.length, route: pages[0].route, originalStylesUnchanged: true, paymentProvider: 'Cakto' }));

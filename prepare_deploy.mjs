@@ -12,7 +12,7 @@ function caktoCopy(source) { return source.replaceAll('Hotmart','Cakto').replace
 for (const name of (await readdir('site/br/assets')).filter(name => /^index-.*\.js$/.test(name))) {
   const file = path.join('site/br/assets', name);
   const source = (await readFile(file, 'utf8')).replaceAll('GLE DIGITAL LTDA', brCompanyName);
-  await writeFile(file, caktoCopy(source).replaceAll('https://pay.hotmart.com/K108118162G?checkoutMode=10', 'https://pay.cakto.com.br/3c54edj_1376461').replace('function Ar(e,t){', 'function Ar(e,t){if(t===`z752258y`)return `https://pay.cakto.com.br/37tqm8i`;'));
+  await writeFile(file, caktoCopy(source).replaceAll('https://pay.hotmart.com/K108118162G?checkoutMode=10', 'https://pay.cakto.com.br/v8qxm9z_1402518').replace('function Ar(e,t){', 'function Ar(e,t){if(t===`z752258y`)return `https://pay.cakto.com.br/vo43ibm`;'));
 }
 for (const file of ['site/br/index.html', 'site/br/arrependimento/index.html']) {
   await writeFile(file, caktoCopy((await readFile(file, 'utf8')).replaceAll('GLE DIGITAL LTDA', brCompanyName)));

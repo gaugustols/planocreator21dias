@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { parse } from 'acorn';
 
 const steps = [
-  { route: 'kit', source: 'index.html', offer: '34ba4oh', type: 'upsell', price: '47', reject: 'https://planocreator21dias.vercel.app/br/grazie/marche/' },
-  { route: 'marche', source: 'downsell.html', offer: 'nxdvq6e', type: 'downsell', price: '27', reject: 'https://planocreator21dias.vercel.app/br/grazie/' },
+  { route: 'kit', source: 'index.html', offer: '48v4wt6', type: 'upsell', price: '47', reject: 'https://planocreator21dias.vercel.app/br/grazie/marche/' },
+  { route: 'marche', source: 'downsell.html', offer: 'nqoyjf9', type: 'downsell', price: '27', reject: 'https://planocreator21dias.vercel.app/br/grazie/' },
 ];
 for (const step of steps) test(`${step.type}: correct offer, destinations and no browser purchase claims`, async () => {
   const html = await readFile(`site/br/grazie/${step.route}/index.html`, 'utf8');

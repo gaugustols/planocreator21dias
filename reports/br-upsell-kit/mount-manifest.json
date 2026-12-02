@@ -6,10 +6,10 @@
       "source": "recovered/br-upsell-kit/index.html",
       "file": "site/br/grazie/kit/index.html",
       "sourceSha256": "2b2f559a2cf65c1fe9519cc4a152e42e86c9e7ca3cec32f99e92305ebe142479",
-      "sha256": "3d469de990d1cc7d3dafc7bbaff8f77f1a4ac7294d0e2553ee5cc9fdaa4be4b1",
+      "sha256": "c6f6207e6c936d27bc8301534a1c252cac42d0390ab25af54acaf622a6eb4b33",
       "originalStylesUnchanged": true,
       "paymentProvider": "Cakto",
-      "offer": "34ba4oh",
+      "offer": "48v4wt6",
       "total": 47
     },
     {
@@ -17,10 +17,10 @@
       "source": "recovered/br-upsell-kit/downsell.html",
       "file": "site/br/grazie/marche/index.html",
       "sourceSha256": "0cfb4897ed0a866b01f8c1947b7d0a9d702f2d374abfe9262106ada4a0cef002",
-      "sha256": "61616ae2fbd06937941bfd5e308f88495af9b59e8981141fc98f71cd55cc34ec",
+      "sha256": "9ebc162003e8d2ed9e678c992cc28941f4115458a217f905af7701207dc0eca1",
       "originalStylesUnchanged": true,
       "paymentProvider": "Cakto",
-      "offer": "nxdvq6e",
+      "offer": "nqoyjf9",
       "total": 27
     },
     {
@@ -38,7 +38,7 @@
     "/br/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
     "/br/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2"
   ],
-  "paymentIntegration": "Official Cakto buttons. Main checkout redirect enabled; five Kit files published in paid Cakto Members V3 lesson on 2026-12-01.",
+  "paymentIntegration": "Official Cakto buttons for validated account. Main course: 12 ebooks; order bump: 1 ebook; Kit: 5 paid lesson attachments. Delivery imported and persisted on 2026-12-02.",
   "deliveryReady": true,
   "realPurchaseTested": false
 }

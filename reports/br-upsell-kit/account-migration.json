@@ -2,6 +2,10 @@
   "date": "2026-12-02",
   "status": "in-progress",
   "checkoutCutoverPublished": false,
+  "frontendCutoverDraftPrepared": true,
+  "frontendFlowTestsPassed": 4,
+  "backendProductionDeploymentReady": true,
+  "backendProductionCommit": "c1f85d6",
   "publicCheckoutTotalsVerified": true,
   "verifiedInstallments": 1,
   "products": {
@@ -9,21 +13,28 @@
       "id": "bf19b812-2212-41ae-8ba1-64801dacd65d",
       "checkout": "https://pay.cakto.com.br/v8qxm9z_1402518",
       "basePrice": 28.91,
-      "targetTotal": 29.90,
+      "targetTotal": 29.9,
       "discountCheckout": "https://pay.cakto.com.br/vo43ibm",
       "discountBasePrice": 23.91,
-      "discountTargetTotal": 24.90,
-      "deliveryFilesMigrated": false,
+      "discountTargetTotal": 24.9,
+      "deliveryFilesMigrated": true,
       "postPurchaseUrl": "https://planocreator21dias.vercel.app/br/grazie/kit/",
-      "upsellInstallments": 1
+      "upsellInstallments": 1,
+      "publishedEbooks": 12,
+      "sections": 2,
+      "immediateAccess": true,
+      "downloadEnabled": true
     },
     "bump": {
       "id": "7a309e10-e1ad-43ff-bb72-b5a81dcae92c",
       "name": "24 roteiros prontos + 100 ganchos novos",
-      "basePrice": 19.90,
+      "basePrice": 19.9,
       "linkedToMainCheckout": true,
       "preselected": false,
-      "deliveryFilesMigrated": false
+      "deliveryFilesMigrated": true,
+      "publishedEbooks": 1,
+      "immediateAccess": true,
+      "downloadEnabled": true
     },
     "kit": {
       "id": "995f6d1c-f794-4c77-a875-9612da08d1e7",
@@ -43,18 +54,49 @@
   },
   "integrations": {
     "galPulseAdapterLocalTestsPassed": 6,
-    "galPulseWebhookCreated": false,
+    "galPulseWebhookCreated": true,
+    "galPulseWebhookId": 90329,
+    "galPulseWebhookLastTestHttpStatus": 202,
+    "galPulseWebhookLastTestError": null,
+    "galPulseWebhookAuthenticationVerified": true,
+    "productionSecretRedeployId": "3PBfC6husk4dfaBSnBevvYbiCgYu",
+    "productionSecretRedeployReady": true,
     "galPulseWebhookFormPrepared": true,
     "productionWebhookSecretRetrievable": false,
     "utmifyExistingCredentialTest": "404 API_CREDENTIAL_NOT_FOUND",
-    "utmifyConfigured": false
+    "utmifyCredentialReplacementAuthorized": true,
+    "utmifyLegacyCredentialDeleted": true,
+    "utmifyCredentialCreated": true,
+    "utmifyCredentialName": "Cakto - Conta validada GAL",
+    "utmifyTokenSavedInCakto": true,
+    "utmifyCaktoFormName": "UTMify - Trilha UGC Brasil (conta validada)",
+    "utmifyConfigured": true,
+    "utmifyProductsVerified": [
+      "bf19b812-2212-41ae-8ba1-64801dacd65d",
+      "7a309e10-e1ad-43ff-bb72-b5a81dcae92c",
+      "995f6d1c-f794-4c77-a875-9612da08d1e7"
+    ],
+    "utmifyEventsVerified": [
+      "Pix gerado",
+      "Compra aprovada",
+      "Reembolso",
+      "Chargeback"
+    ],
+    "utmifyLastTestEvent": "Pix gerado",
+    "utmifyLastTestHttpStatus": 200
   },
   "realPurchaseTested": false,
   "pending": [
-    "Copy the main course and order-bump delivery from the old account; they are not in the local workspace and the validated account cannot open the old product editor.",
-    "Recover the valid existing UTMify token or obtain approval for credential replacement.",
-    "Configure the new GAL Pulse webhook with the existing production secret.",
-    "Migrate the official button offer IDs and checkout URLs in the staged frontend.",
-    "Publish the checkout cutover only after delivery and integration checks."
-  ]
+    "Publish the prepared frontend checkout cutover.",
+    "Complete a real paid purchase with the owner to verify access and sales attribution end to end."
+  ],
+  "sourceDeliveryBackup": {
+    "mainPdfs": 12,
+    "bumpPdfs": 1,
+    "covers": 13,
+    "pdfPages": 241,
+    "verifiedLocalFiles": true,
+    "destinationImported": true
+  },
+  "frontendBuildPassed": true
 }
