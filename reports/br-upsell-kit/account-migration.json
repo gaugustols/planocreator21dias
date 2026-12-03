@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "status": "published-awaiting-real-purchase",
+  "status": "launch-prepared-with-validation-pending",
   "checkoutCutoverPublished": true,
   "frontendCutoverDraftPrepared": true,
   "frontendFlowTestsPassed": 4,
@@ -87,9 +87,9 @@
   },
   "realPurchaseTested": false,
   "pending": [
-    "Sign in to GAL Pulse and investigate why the approved purchase was accepted but not linked to its quiz visit.",
-    "Owner to reject the upsell and complete the real downsell purchase.",
-    "Verify buyer access to all purchased products."
+    "Buyer to sign in to Cakto with the checkout email; verify opening the purchased Trilha and order-bump PDFs. No further payment authorized.",
+    "Original approved purchase remains without original visit attribution; subsequent lead capture is verified.",
+    "Paid downsell test deferred by owner due to budget."
   ],
   "sourceDeliveryBackup": {
     "mainPdfs": 12,
@@ -126,6 +126,110 @@
     "rootCause": "BR tracking cleanup disabled submitted contact persistence (Jn), opt-in and name updates; the collector could not identify the buyer.",
     "leadCaptureFix": "Restore submitted contact in sessionStorage for GAL Pulse while leaving legacy tracking requests disabled",
     "leadCaptureRegressionTestsPassed": 3,
-    "checkoutPipelineTestsPassed": 6
+    "checkoutPipelineTestsPassed": 6,
+    "leadCaptureFixPublished": true,
+    "leadCaptureFixCommit": "094e8d3a4f51a24234cefff20bf48d125a76ed22",
+    "leadCaptureFixDeployment": "GRNGaWB6Qb16JH67ZTQRJAS3kLTb",
+    "leadCaptureFixDeploymentReady": true,
+    "originalPurchaseAttributionRecovered": false,
+    "correctedLeadVisibleInGalPulse": true,
+    "correctedLeadMatchesBuyerEmail": true,
+    "correctedLeadCampaign": "validacao_captura_corrigida_20261202_01",
+    "correctedLeadLastStep": "Resultado e oferta",
+    "correctedLeadMarketingConsent": true,
+    "correctedLeadCaptureDisplayedAt": "02/12/2026 15:13:30",
+    "upsellRejectionOpenedDownsell": true,
+    "downsellDisplayedPrice": 27,
+    "mainBuyerMembershipActive": true,
+    "bumpBuyerMembershipActive": true,
+    "buyerMembershipExpiryDisplayed": "N/A",
+    "buyerMembershipVerifiedAt": "2026-12-02",
+    "buyerFileOpeningVerified": false,
+    "buyerLoginRequired": true,
+    "downsellPaidTestDeferredByOwner": true
+  },
+  "metaPixelAudit": {
+    "date": "2026-12-03",
+    "quizPixelId": "1200409882408830",
+    "quizLibraryLoaded": true,
+    "quizPageViewConfigured": true,
+    "caktoProducts": {
+      "main": {
+        "pixelIdEmpty": true,
+        "mode": "browser-only",
+        "conversionsApiActive": false
+      },
+      "bump": {
+        "pixelIdEmpty": true,
+        "mode": "browser-only",
+        "conversionsApiActive": false
+      },
+      "kit": {
+        "pixelIdEmpty": true,
+        "mode": "browser-only",
+        "conversionsApiActive": false
+      }
+    },
+    "mainDefaultPixPurchaseTrigger": "generated-before-payment",
+    "purchaseConfirmedInMeta": false,
+    "configurationChanged": false,
+    "additionalPaymentMade": false,
+    "resolvedOn": "2026-12-03",
+    "resolution": "All three Cakto product configurations verified after navigation/reload: matching pixel ID, verified token, browser+server, Pix and boleto Purchase only when paid. No new payment or synthetic Purchase event."
+  },
+  "metaPixelConfiguration": {
+    "date": "2026-12-03",
+    "pixelId": "1200409882408830",
+    "productDraftsPrepared": [
+      "main",
+      "bump",
+      "kit"
+    ],
+    "desiredMode": "API",
+    "pixPurchaseTrigger": "paid",
+    "boletoPurchaseTrigger": "paid",
+    "domainOptionalAndUnset": true,
+    "saved": true,
+    "apiActive": true,
+    "blocker": null,
+    "metaLoginRequired": false,
+    "credentialEnteredByAgent": false,
+    "additionalPaymentMade": false,
+    "verification": {
+      "main": {
+        "saved": true,
+        "pixelId": "1200409882408830",
+        "tokenVerified": true,
+        "browserAndServer": true,
+        "pixPaidOnly": true,
+        "boletoPaidOnly": true
+      },
+      "bump": {
+        "saved": true,
+        "pixelId": "1200409882408830",
+        "tokenVerified": true,
+        "browserAndServer": true,
+        "pixPaidOnly": true,
+        "boletoPaidOnly": true
+      },
+      "kit": {
+        "saved": true,
+        "pixelId": "1200409882408830",
+        "tokenVerified": true,
+        "browserAndServer": true,
+        "pixPaidOnly": true,
+        "boletoPaidOnly": true
+      }
+    },
+    "verifiedOn": "2026-12-03",
+    "configurationVerifiedInCakto": true,
+    "purchaseReceiptConfirmedInMeta": false
+  },
+  "companyIdentification": {
+    "date": "2026-12-03",
+    "upsellAndDownsellCompany": "GAL NEGOCIOS DIGITAIS LTDA",
+    "legacyCompanyAddressTaxIdAndEmailRemovedFromExtraOfferFooters": true,
+    "layoutAndCheckoutFlowPreserved": true,
+    "flowTestsPassed": 4
   }
 }

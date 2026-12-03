@@ -65,6 +65,7 @@ for (const page of pages) {
       .replace(/<footer><p>Trilha UGC é uma marca da GLE DIGITAL LTDA[\s\S]*?<\/p>/, '<footer><p>Trilha UGC é uma marca da GAL NEGOCIOS DIGITAIS LTDA</p>');
   }
   output = output
+    .replace(/<p>Trilha UGC é uma marca da GLE DIGITAL LTDA[^<]*<\/p>/, '<p>Trilha UGC é uma marca da GAL NEGOCIOS DIGITAIS LTDA · Pagamentos processados pela Cakto.</p>')
     .replace(/\b(href|src)=(['"])\/(?!\/|br\/)/g, '$1=$2/br/')
     .replaceAll("url('/fonts/", "url('/br/fonts/")
     .replace(/\bugc-(?!br-)/g, 'ugc-br-')
