@@ -1,4 +1,4 @@
-[data-br-entry-body]{min-height:0!important}
+[data-br-entry-body]{min-height:calc(100vh - 56px)!important;min-height:calc(100svh - 56px)!important}
 [data-br-entry] h1{margin-top:15px;line-height:1.18;letter-spacing:-.045em;text-wrap:initial}
 [data-br-entry-body]>p:first-child{font-size:11px;padding:8px 11px}
 [data-br-entry-body]>h1+p{font-size:14px;line-height:1.7;font-weight:500}
