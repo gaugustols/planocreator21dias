@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, writeFile, access, readdir } from 'node:fs/promise
 import path from 'node:path';
 import { analyticsSetup, injectCollector } from './analytics/installations.mjs';
 import { runtimeInstallation } from './analytics/build-installations.mjs';
+import { addBrOfferSummary, brOfferSummaryVersion } from './lib/br-offer-summary.mjs';
 
 const brCompanyName='GAL NEGOCIOS DIGITAIS LTDA';
 
@@ -11,9 +12,13 @@ function caktoCopy(source) { return source.replaceAll('Hotmart','Cakto').replace
 // Update only the Brazilian checkout and company after building the independent shop offer.
 for (const name of (await readdir('site/br/assets')).filter(name => /^index-.*\.js$/.test(name))) {
   const file = path.join('site/br/assets', name);
-  const source = (await readFile(file, 'utf8')).replaceAll('GLE DIGITAL LTDA', brCompanyName);
+  // Version the entry as well as its lazy result chunk so cached browsers and
+  // GAL Pulse can distinguish this approved offer update.
+  const source = (await readFile(file, 'utf8')).replaceAll('GLE DIGITAL LTDA', brCompanyName) + '\n/* ' + brOfferSummaryVersion + ' */\n';
   await writeFile(file, caktoCopy(source).replaceAll('https://pay.hotmart.com/K108118162G?checkoutMode=10', 'https://pay.cakto.com.br/v8qxm9z_1402518').replace('function Ar(e,t){', 'function Ar(e,t){if(t===`z752258y`)return `https://pay.cakto.com.br/vo43ibm`;'));
 }
+const brResultFile = 'site/br/assets/ResultScreen-CbSB5OWy.js';
+await writeFile(brResultFile, addBrOfferSummary(await readFile(brResultFile, 'utf8')));
 for (const file of ['site/br/index.html', 'site/br/arrependimento/index.html']) {
   await writeFile(file, caktoCopy((await readFile(file, 'utf8')).replaceAll('GLE DIGITAL LTDA', brCompanyName)));
 }
